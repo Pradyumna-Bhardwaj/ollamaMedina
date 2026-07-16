@@ -1,9 +1,11 @@
 """FastAPI app exposing the coordination agent over POST /agent."""
 import json
+import os
 import re
 from contextlib import asynccontextmanager
 from typing import Literal, Optional
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from langchain_core.messages import SystemMessage
@@ -16,9 +18,11 @@ from pydantic import BaseModel
 
 from tools import ALL_TOOLS
 
+load_dotenv()
+
 OLLAMA_MODEL = "lfm2.5-thinking"
 OLLAMA_BASE_URL = "http://localhost:11434"
-POSTGRES_URI = "postgresql://pradyumna@localhost:5432/coordinate"
+POSTGRES_URI = os.environ.get("DATABASE_URL", "postgresql://localhost:5432/coordinate")
 
 SYSTEM_PROMPT = (
     "You are the assistant for a Miden multisig wallet. For every user message, "

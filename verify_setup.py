@@ -1,11 +1,16 @@
 """Verify Ollama (via langchain-ollama) and Postgres (via langgraph-checkpoint-postgres) connections."""
+import os
+
+from dotenv import load_dotenv
 from langchain_ollama import ChatOllama
 from langgraph.checkpoint.postgres import PostgresSaver
 import psycopg
 
+load_dotenv()
+
 OLLAMA_MODEL = "lfm2.5-thinking"
 OLLAMA_BASE_URL = "http://localhost:11434"
-POSTGRES_URI = "postgresql://pradyumna@localhost:5432/coordinate"
+POSTGRES_URI = os.environ.get("DATABASE_URL", "postgresql://localhost:5432/coordinate")
 
 
 def check_ollama() -> None:

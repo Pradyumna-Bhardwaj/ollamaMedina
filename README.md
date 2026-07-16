@@ -9,7 +9,7 @@ FastAPI backend for a Miden multisig wallet coordination agent, built on LangCha
   ```
   ollama pull lfm2.5-thinking
   ```
-- PostgreSQL running locally with a `coordinate` database reachable at `postgresql://pradyumna@localhost:5432/coordinate`:
+- PostgreSQL running locally with a `coordinate` database:
   ```
   createdb coordinate
   ```
@@ -19,6 +19,12 @@ FastAPI backend for a Miden multisig wallet coordination agent, built on LangCha
 ```
 python3 -m venv venv
 ./venv/bin/pip install -r requirements.txt
+```
+
+By default the app connects to Postgres as your current OS user (`postgresql://localhost:5432/coordinate` — standard libpq behavior when no user is specified). If your Postgres role has a different name or needs a password, copy `.env.example` to `.env` and set `DATABASE_URL`:
+
+```
+cp .env.example .env
 ```
 
 ## Verify connections
